@@ -27,7 +27,7 @@ class UpdateUserDetailsRequestHandler(BaseRequestHandler):
 
         # only allow the logged in user to change their details
         if self.get_current_user() != user_id:
-            raise tornado.web.HTTPError(status_code=400, log_message='you cannot change another users details')
+            raise tornado.web.HTTPError(status_code=400, log_message="you cannot change another user's details")
 
         # sanitise the alias
         annoying_whitespace = {(0x200b), (0x200c), (0x200d), (0x200e), (0x200f), (0x205f),

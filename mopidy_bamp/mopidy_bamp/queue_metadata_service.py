@@ -50,7 +50,7 @@ def remaining_tracks_sort(track_a, track_b):
     # Same number of votes?
     if vote_diff_a == vote_diff_b:
 
-        # If the number of votes is the same, ensure users who have not have a track played for ages go first
+        # If the number of votes is the same, ensure users who have not had a track played for ages go first
         num_tracks_a = track_a.num_tracks_since_user_last_played
         num_tracks_b = track_b.num_tracks_since_user_last_played
 
@@ -83,7 +83,7 @@ def get_num_tracks_since_user_last_played(history_dtos, user_id):
     return sys.maxsize
 
 
-# Threadsafe object for interacting with BAMPS queue metadata.
+# Threadsafe object for interacting with BAMP's queue metadata.
 # This is all in-memory metadata. We need to ensure that this stays in sync with mopidy's tracklist
 # so it calls __reconcile_with_mopidy for all actions.
 class QueueMetadataService(BaseService):
@@ -246,7 +246,7 @@ class QueueMetadataService(BaseService):
         finally:
             self.lock.release()
 
-    # Return an ordered track listing (list of track uri's) which can be used to
+    # Return an ordered track listing (list of track uris) which can be used to
     # order the mopidy tracklist. We do not modify the mopidy queue here as this
     # service keeps metadata, it is not the controller of the mopidy track list.
     # It is up to the caller to implement the ordering based on the returned values.

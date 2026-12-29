@@ -36,7 +36,7 @@ class QueueRequestHandler(BaseRequestHandler):
         now_playing_track = self.core.playback.get_current_track().get()
 
         for track in tracks:
-            # Skip the now playing track, we dont want to return it to the client, it uses /api/nowplaying
+            # Skip the now playing track, we don't want to return it to the client, it uses /api/nowplaying
             if now_playing_track is not None and track.uri == now_playing_track.uri:
                 continue
 
@@ -133,7 +133,7 @@ class VoteRequestHandler(BaseRequestHandler):
         else:
             g_queue_metadata.downvote(tracks, track_uri, user_id)
 
-            # check if its hit the max downvotes to remove
+            # check if it's hit the max downvotes to remove
             num_downvotes_needed = self.config['mopidy_bamp']['downvotes_before_remove']
             track_data_dto = g_queue_metadata.get_single_queue_item_dto(track_uri)
 
