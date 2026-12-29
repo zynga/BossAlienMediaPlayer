@@ -70,7 +70,7 @@ COPY entrypoint.sh /entrypoint.sh
 # Mopidy configuration (and LDAP certificate if exists)
 COPY mopidy.conf ldapcert* /config/
 
-# Copy the pulse-client configuratrion.
+# Copy the pulse-client configuration.
 COPY pulse-client.conf /etc/pulse/client.conf
 
 # Allows any user to run mopidy, but runs by default as a randomly generated UID/GID.

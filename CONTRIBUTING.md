@@ -1,7 +1,7 @@
 Contributing
 ============
 
-Thank you for contributing to BAMP, we are really glad that you are interested in helping us shaping BAMP to be useful, nice and fun to use.
+Thank you for contributing to BAMP, we are really glad that you are interested in helping us shape BAMP to be useful, nice and fun to use.
 
 This document is a guide on how you can collaborate, and why you might want to. If you have specific questions, please email the BAMP authors.
 
@@ -48,7 +48,7 @@ Follow the instructions in the README to get BAMP running. Make changes to code,
 
 ## Backend development workflow
 
-Most of the times you will be doing changes in `/mopidy_bamp/mopidy_bamp`. Here are some notes to help you navigate in that directory:
+Most of the time you will be doing changes in `/mopidy_bamp/mopidy_bamp`. Here are some notes to help you navigate in that directory:
 
 - `__init__.py` is where the module gets initialized. You can also add configuration options here (see relevant section below).
 - `queue_request_handlers.py` - where the endpoints for getting the queue, requesting a song and voting songs are.
@@ -56,13 +56,13 @@ Most of the times you will be doing changes in `/mopidy_bamp/mopidy_bamp`. Here 
 - `user_request_handlers.py` - update user nickname here
 - `is_logged_in_request_handler.py` - to determine whether the user has logged into BAMP
 - `login_request_handler.py` - handles authentication
-- `playback_handler.py` - handles getting the currently played song, and enabling/disabling playback.
+- `playback_handlers.py` - handles getting the currently played song, and enabling/disabling playback.
 - `history_request_handlers.py` - get the history of songs played, and the votes they carried.
 - `base_request_handler.py` - almost all handlers extend BaseRequestHandler, which allow them to easily access the module configuration, and set headers for all endpoints.
 - `dtos.py` - Data transfer objects
 - `queue_ordering.py` - contains the function that sorts the queue. If you want to improve the ordering algorithm, this is the place.
 - `history_service.py` - thread-safe service that holds the history of songs played.
-- `playback_service.py` - service in charge of begin playback once there is a song queued.
+- `playback_service.py` - service in charge of beginning playback once there is a song queued.
 - `queue_metadata_service.py` - contains the track URI, time of request, and the upvotes/downvotes accumulated for each track in the queue.
 - `event_listener_actor.py` - mopidy's playback events are handled here
 - `images.py` - locates and sets the images for the tracks
@@ -79,20 +79,20 @@ The database gets written to `/database`. You can use a SQLite inspector to run 
 
 1. Add the corresponding value in the `get_config_schema` function in `__init__.py`.
 2. Add a default value in `ext.conf`
-3. If you request handler descends from `BaseRequestHandler`, you can use `self.config['mopidy_bamp']['your_config_key']` to access such value.
+3. If your request handler descends from `BaseRequestHandler`, you can use `self.config['mopidy_bamp']['your_config_key']` to access such value.
 
 ## Deploying BAMP
 
 BAMP runs over Docker, and uses docker-compose to run a number of services depending on whether you want to run the service on HTTPS.
 
 `start_bamp.sh` will deploy a BAMP image only on port 6680. It's preferred for development, but if you want to run BAMP on HTTP you can, and it's on you.
-`start_bamp_prod.sh` will deploy a BAMP image, an nginx image that proxies port 80 and 443 yo BAMP, and a certbot image that as of now doesn't renew automatically images. See Let's Encrypt documentation on how to generate and renew certificates if you wish to run BAMP on HTTPS. You could also use your own custom certificate if you don't want to use Let's Encrypt.
+`start_bamp_prod.sh` will deploy a BAMP image, an nginx image that proxies port 80 and 443 to BAMP, and a certbot image that as of now doesn't renew automatically images. See Let's Encrypt documentation on how to generate and renew certificates if you wish to run BAMP on HTTPS. You could also use your own custom certificate if you don't want to use Let's Encrypt.
 
 Mopidy streams audio through gstreamer. Pulseaudio is used to route the audio out of the container and into the host machine.
 
 ## Front end development workflow
 
-Changes to the frontend can be made within frontend/BossAlienMediaPlayer/src. The majority of changes you might need to make will be done within the 'app' folder, which contains angular services, and modular components which make up most of BAMPs frontend. These components are composed of a typescript, sass styling, and html file. 
+Changes to the frontend can be made within frontend/BossAlienMediaPlayer/src. The majority of changes you might need to make will be done within the 'app' folder, which contains angular services, and modular components which make up most of BAMP's frontend. These components are composed of a typescript, sass styling, and html file. 
 
 Interactions with the backend should be done via services, such as queue.service.ts, which maintains the currently playing track, and the queue. 
 
@@ -121,7 +121,7 @@ $ ncu -u # apply the updates in package.json
 $ npm install # install the updates
 ```
 
-Sometimes when installing an npm packge you get an error `npm ERR! enoent This is related to npm not being able to find a file.`, running the command again installs the package succesfully.
+Sometimes when installing an npm package you get an error `npm ERR! enoent This is related to npm not being able to find a file.`, running the command again installs the package successfully.
 
 ## Compiling the frontend
 

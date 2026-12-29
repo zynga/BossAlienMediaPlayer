@@ -99,8 +99,8 @@ class TrackActions:
 class TrackActionReasons:
     ON_QUEUE = 'on_queue'                   # Track is already on the queue so cannot be queued again!
     OWNER = 'owner'                         # User is the owner, cannot vote, but can remove
-    TOO_SOON = 'too_soon'                   # Its too soon to be able to queue
-    VOTED_OFF_QUEUE = 'voted_off_queue'     # Its too soon to be able to queue as it was voted off the queue
+    TOO_SOON = 'too_soon'                   # It's too soon to be able to queue
+    VOTED_OFF_QUEUE = 'voted_off_queue'     # It's too soon to be able to queue as it was voted off the queue
     VOTED_UP = 'voted_up'                   # User already voted up
     VOTED_DOWN = 'voted_down'               # User already voted down
     NOT_LOGGED_IN = 'not_logged_in'         # User is not logged in!

@@ -108,7 +108,7 @@ class HttpServer(threading.Thread):
     def run(self):
         if asyncio:
             # If asyncio is available, Tornado uses it as its IO loop. Since we
-            # start Tornado in a another thread than the main thread, we must
+            # start Tornado in another thread than the main thread, we must
             # explicitly create an asyncio loop for the current thread.
             asyncio.set_event_loop(asyncio.new_event_loop())
 
